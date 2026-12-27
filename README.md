@@ -130,7 +130,7 @@ Aplikasi berjalan di http://localhost:5173. File `.env` hanya diperlukan jika al
 Proyek ini dikerjakan dengan bantuan AI pada bagian berikut:
 
 - Backend: melanjutkan kode awal kami (login, role, kategori, dan barang) dengan fitur peminjaman, pengembalian, pengguna, dan dashboard
-- Front end: membantu menyusun kode awal kami halaman, dan memperbaiki tampilan
+- Front end: membantu menyusun kode kami halaman, dan memperbaiki tampilan
 - Pengujian: membuat pengujian unit, keamanan, end-to-end, dan pipeline CI
 - Dokumentasi: membantu merapikan README dan laporan
 
