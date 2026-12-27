@@ -14,8 +14,8 @@ Aplikasi ini memiliki dua role:
 
 ## Link aplikasi
 
-- Front end: (menyusul setelah rilis)
-- API: (menyusul setelah rilis)
+- Front end: (pwl26-proyek-akhir-ten.vercel.app)
+- API: (pwl26-proyek-akhir-production-a527372d.up.railway.app)
 
 ## Cara menjalankan
 
