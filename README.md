@@ -134,5 +134,7 @@ Proyek ini dikerjakan dengan bantuan AI pada bagian berikut:
 - Pengujian: membuat pengujian unit, keamanan, end-to-end, dan pipeline CI
 - Dokumentasi: membantu merapikan README dan laporan
 
+Hasil AI diperiksa dengan menjalankan aplikasi di laptop sendiri dan mencoba halamannya secara langsung.
+
 - Alat yang dipakai: Claude.
 
