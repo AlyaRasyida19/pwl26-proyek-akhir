@@ -97,6 +97,7 @@ Aplikasi berjalan di http://localhost:5173. File `.env` hanya diperlukan jika al
 
 - `GET /users`: daftar pengguna
 - `PATCH /users/:id/role`: mengubah role
+- `DELETE /users/:id`: hapus pengguna yang belum pernah meminjam
 
 ## Pengujian
 
@@ -129,9 +130,9 @@ Aplikasi berjalan di http://localhost:5173. File `.env` hanya diperlukan jika al
 Proyek ini dikerjakan dengan bantuan AI pada bagian berikut:
 
 - Backend: melanjutkan kode awal kami (login, role, kategori, dan barang) dengan fitur peminjaman, pengembalian, pengguna, dan dashboard
-- Front end: melnajutkan kode awal kami halaman, komponen, dan memperbaiki tampilan
+- Front end: membantu menyusun kode awal kami halaman, dan memperbaiki tampilan
 - Pengujian: membuat pengujian unit, keamanan, end-to-end, dan pipeline CI
-- Dokumentasi: membantu merapikan README
+- Dokumentasi: membantu merapikan README dan laporan
 
 - Alat yang dipakai: Claude.
 
