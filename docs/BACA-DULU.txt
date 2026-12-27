@@ -1,2 +1,0 @@
-Simpan laporan di folder ini dengan nama: Laporan-pwl26-sipra.pdf
-Hapus file ini setelah laporan dimasukkan.
