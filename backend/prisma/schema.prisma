@@ -1,0 +1,119 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// Role pengguna
+enum Role {
+  PEMINJAM
+  ADMIN
+}
+
+// Status peminjaman
+enum StatusBorrowing {
+  MENUNGGU
+  DISETUJUI
+  DITOLAK
+  DIPINJAM
+  MENUNGGU_PENGEMBALIAN
+  SELESAI
+}
+
+// Tabel pengguna
+model User {
+  id        Int      @id @default(autoincrement())
+  nama      String
+  email     String   @unique
+  password  String
+  role      Role     @default(PEMINJAM)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  borrowings Borrowing[]
+
+  @@map("users")
+}
+
+// Tabel kategori barang
+model Category {
+  id        Int      @id @default(autoincrement())
+  nama      String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  items     Item[]
+
+  @@map("categories")
+}
+
+// Tabel barang laboratorium
+model Item {
+  id          Int      @id @default(autoincrement())
+  nama        String
+  kodeBarang  String   @unique
+  deskripsi   String?
+  stok        Int      @default(0)
+  kondisi     String   @default("Baik")
+  categoryId  Int
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  category    Category         @relation(fields: [categoryId], references: [id])
+  details     BorrowingDetail[]
+
+  @@map("items")
+}
+
+// Tabel peminjaman
+model Borrowing {
+  id              Int             @id @default(autoincrement())
+  kodePeminjaman  String          @unique
+  tanggalPinjam   DateTime
+  tanggalKembali  DateTime
+  tujuan          String
+  status          StatusBorrowing @default(MENUNGGU)
+  alasanPenolakan String?
+  userId          Int
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+
+  user            User            @relation(fields: [userId], references: [id])
+  details         BorrowingDetail[]
+  returns         Return?
+
+  @@map("borrowings")
+}
+
+// Tabel detail barang yang dipinjam
+model BorrowingDetail {
+  id          Int       @id @default(autoincrement())
+  borrowingId Int
+  itemId      Int
+  jumlah      Int
+  jumlahBaik  Int? // diisi admin saat barang dikembalikan
+  jumlahRusak Int? // rusak atau hilang, tidak kembali ke stok
+
+  borrowing   Borrowing @relation(fields: [borrowingId], references: [id])
+  item        Item      @relation(fields: [itemId], references: [id])
+
+  @@unique([borrowingId, itemId])
+  @@map("borrowing_details")
+}
+
+// Tabel pengembalian
+model Return {
+  id              Int      @id @default(autoincrement())
+  borrowingId     Int      @unique
+  tanggalKembali  DateTime @default(now())
+  kondisiBarang   String
+  catatan         String?
+  createdAt       DateTime @default(now())
+
+  borrowing       Borrowing @relation(fields: [borrowingId], references: [id])
+
+  @@map("returns")
+}

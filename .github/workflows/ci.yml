@@ -1,0 +1,54 @@
+# Pengujian otomatis setiap ada push atau pull request
+name: CI
+
+on: [push, pull_request]
+
+jobs:
+  uji:
+    runs-on: ubuntu-latest
+
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: password_ci
+          MYSQL_DATABASE: sipra_db
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="mysqladmin ping -ppassword_ci"
+          --health-interval=10s --health-timeout=5s --health-retries=10
+
+    # Nilai di bawah hanya untuk database sementara di GitHub, bukan rahasia
+    env:
+      DATABASE_URL: mysql://root:password_ci@127.0.0.1:3306/sipra_db
+      JWT_SECRET: rahasia_khusus_ci
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Siapkan backend
+        working-directory: backend
+        run: |
+          npm ci
+          npm run setup
+
+      - name: Pengujian unit dan keamanan
+        working-directory: backend
+        run: npm test
+
+      - name: Siapkan front end
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+          npx playwright install --with-deps chromium
+
+      - name: Pengujian end-to-end
+        run: |
+          (cd backend && npm start &)
+          (cd frontend && npm run dev &)
+          sleep 8
+          cd frontend && npm run test:e2e
