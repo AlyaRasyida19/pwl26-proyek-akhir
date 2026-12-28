@@ -33,7 +33,7 @@ const langkah = [
                 </RouterLink>
             </div>
 
-            <div class="slip" aria-label="Contoh slip peminjaman">
+            <div class="slip">
                 <div class="slip-kepala"><span>Contoh slip</span><span class="badge badge-DIPINJAM">Dipinjam</span></div>
                 <p class="slip-tujuan">Praktikum jaringan komputer</p>
                 <ul>
